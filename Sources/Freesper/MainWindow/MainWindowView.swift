@@ -10,14 +10,18 @@ struct MainWindowView: View {
     NavigationSplitView {
       List(selection: sidebarSelection) {
         ForEach(MainSection.allCases) { section in
-          Label(section.label, systemImage: section.systemImage)
-            .tag(section)
+          Label {
+            MainSectionLabel(section: section)
+          } icon: {
+            Image(systemName: section.systemImage)
+          }
+          .tag(section)
         }
       }
       .navigationSplitViewColumnWidth(min: 180, ideal: 200, max: 240)
     } detail: {
       detail
-        .navigationTitle(coordinator.selectedSection.label)
+        .navigationTitle(MainSectionLabel(section: coordinator.selectedSection).text)
     }
     .onAppear { activationPolicy.acquire(.mainWindow) }
     .onDisappear { activationPolicy.release(.mainWindow) }

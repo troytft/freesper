@@ -14,9 +14,10 @@ struct TryItStep: View {
   var body: some View {
     OnboardingStepChrome(
       systemImage: "waveform",
-      title: "Try it",
-      description:
-        "Press and hold \(preferences.hotkeyPreset.label) and say something. Your words will appear in the field below."
+      title: Text("onboarding.try_it.title"),
+      description: Text(
+        "onboarding.try_it.description \(HotkeyPresetLabel(preset: preferences.hotkeyPreset).text)"
+      )
     ) {
       VStack(spacing: 10) {
         TextEditor(text: $sandboxText)
@@ -30,7 +31,7 @@ struct TryItStep: View {
           .frame(maxWidth: 420)
 
         if didDictate {
-          Label("Got it", systemImage: "checkmark.circle.fill")
+          Label("onboarding.try_it.got_it", systemImage: "checkmark.circle.fill")
             .foregroundStyle(.green)
             .font(.callout)
         }

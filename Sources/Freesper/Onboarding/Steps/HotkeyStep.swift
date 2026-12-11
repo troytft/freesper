@@ -6,13 +6,12 @@ struct HotkeyStep: View {
   var body: some View {
     OnboardingStepChrome(
       systemImage: "keyboard",
-      title: "Choose your hotkey",
-      description:
-        "Pick a key combination to start dictating. Hold it while you speak."
+      title: Text("onboarding.hotkey.title"),
+      description: Text("onboarding.hotkey.description")
     ) {
-      Picker("Hotkey", selection: $preferences.hotkeyPreset) {
+      Picker("onboarding.hotkey.picker", selection: $preferences.hotkeyPreset) {
         ForEach(HotkeyPreset.allCases, id: \.self) { preset in
-          Text(preset.label).tag(preset)
+          HotkeyPresetLabel(preset: preset).tag(preset)
         }
       }
       .pickerStyle(.menu)

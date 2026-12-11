@@ -14,7 +14,7 @@ struct FreesperApp: App {
     }
     .menuBarExtraStyle(.menu)
 
-    Window("Freesper", id: MainWindow.id) {
+    Window("main_window.title", id: MainWindow.id) {
       MainWindowView(
         coordinator: graph.mainWindowCoordinator,
         preferences: graph.preferences,
@@ -26,12 +26,12 @@ struct FreesperApp: App {
     .windowResizability(.contentMinSize)
     .commands {
       CommandGroup(replacing: .appSettings) {
-        Button("Settings…") { graph.mainWindowCoordinator.open(.settings) }
+        Button("main_window.settings_command") { graph.mainWindowCoordinator.open(.settings) }
           .keyboardShortcut(",")
       }
     }
 
-    Window("Welcome to Freesper", id: OnboardingWindow.id) {
+    Window("onboarding.window.title", id: OnboardingWindow.id) {
       OnboardingView(
         coordinator: graph.onboardingCoordinator,
         readiness: graph.readiness,
@@ -51,19 +51,19 @@ private struct MenuBarMenu: View {
   var body: some View {
     if graph.preferences.hasCompletedOnboarding {
       let lastTranscript = graph.lastTranscriptStore.text
-      Button("Copy last transcript") {
+      Button("menu_bar.copy_last_transcript") {
         if let lastTranscript { PasteService.copyOnly(lastTranscript) }
       }
       .disabled(lastTranscript == nil)
       Divider()
-      Button("Settings…") { graph.mainWindowCoordinator.open(.settings) }
+      Button("menu_bar.settings") { graph.mainWindowCoordinator.open(.settings) }
     } else {
-      Button("Continue Setup…") { graph.onboardingCoordinator.openFromMenu() }
+      Button("menu_bar.continue_setup") { graph.onboardingCoordinator.openFromMenu() }
     }
-    Button("About") { graph.mainWindowCoordinator.open(.about) }
-    Button("Check for Updates…") { graph.updater.checkForUpdates() }
+    Button("menu_bar.about") { graph.mainWindowCoordinator.open(.about) }
+    Button("menu_bar.check_for_updates") { graph.updater.checkForUpdates() }
     Divider()
-    Button("Quit") { NSApplication.shared.terminate(nil) }
+    Button("menu_bar.quit") { NSApplication.shared.terminate(nil) }
       .keyboardShortcut("q")
   }
 }

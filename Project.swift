@@ -63,7 +63,7 @@ let project = Project(
                 "SentryDSN": .string(sentryDSN),
             ]),
             sources: ["Sources/Freesper/**"],
-            resources: ["AppIcon.icon", "Assets.xcassets"],
+            resources: ["AppIcon.icon", "Assets.xcassets", "Localizable.xcstrings", "InfoPlist.xcstrings"],
             entitlements: .dictionary([
                 "com.apple.security.app-sandbox": false,
                 "com.apple.security.device.audio-input": true,

@@ -33,15 +33,4 @@ enum HotkeyPreset: String, CaseIterable, Codable, Sendable {
         keyCode: nil, modifiers: .maskShift, modifierKeyCode: CGKeyCode(kVK_RightShift))
     }
   }
-
-  var label: String {
-    switch self {
-    case .rightOption: return "Right ⌥"
-    case .leftOption: return "Left ⌥"
-    case .leftControl: return "Left ⌃"
-    case .fn: return "Fn"
-    case .rightCommand: return "Right ⌘"
-    case .rightShift: return "Right ⇧"
-    }
-  }
 }

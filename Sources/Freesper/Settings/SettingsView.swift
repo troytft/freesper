@@ -6,22 +6,22 @@ struct SettingsView: View {
 
   var body: some View {
     Form {
-      Section("General") {
-        Toggle("Show in Dock", isOn: $preferences.showDockIcon)
-        Toggle("Show overlay", isOn: $preferences.showOverlay)
+      Section("settings.general.title") {
+        Toggle("settings.general.show_dock_icon", isOn: $preferences.showDockIcon)
+        Toggle("settings.general.show_overlay", isOn: $preferences.showOverlay)
       }
 
-      Section("Microphone") {
+      Section("settings.microphone.title") {
         MicrophonePicker(
           preferences: preferences,
           deviceCatalog: deviceCatalog
         )
       }
 
-      Section("Push-to-talk") {
-        Picker("Hotkey", selection: $preferences.hotkeyPreset) {
+      Section("settings.push_to_talk.title") {
+        Picker("settings.push_to_talk.hotkey", selection: $preferences.hotkeyPreset) {
           ForEach(HotkeyPreset.allCases, id: \.self) { preset in
-            Text(preset.label).tag(preset)
+            HotkeyPresetLabel(preset: preset).tag(preset)
           }
         }
         .pickerStyle(.menu)
@@ -36,10 +36,13 @@ private struct MicrophonePicker: View {
   let deviceCatalog: AudioDeviceCatalog
 
   var body: some View {
-    Picker("Input device", selection: $preferences.microphoneUID) {
-      Text("System default").tag(String?.none)
+    Picker("settings.microphone.input_device", selection: $preferences.microphoneUID) {
+      Text("settings.microphone.system_default").tag(String?.none)
       ForEach(deviceCatalog.devices) { device in
-        Text(label(for: device)).tag(String?.some(device.uid))
+        Text(
+          "settings.microphone.device \(device.name) \(TransportLabel(transport: device.transport).text)"
+        )
+        .tag(String?.some(device.uid))
       }
 
       // If the stored UID doesn't match any present device, surface it
@@ -49,13 +52,9 @@ private struct MicrophonePicker: View {
       if let uid = preferences.microphoneUID,
         !deviceCatalog.devices.contains(where: { $0.uid == uid })
       {
-        Text("Previously selected — not connected").tag(String?.some(uid))
+        Text("settings.microphone.unavailable").tag(String?.some(uid))
       }
     }
     .pickerStyle(.menu)
-  }
-
-  private func label(for device: AudioInputDevice) -> String {
-    "\(device.name) (\(device.transport.displayLabel))"
   }
 }
