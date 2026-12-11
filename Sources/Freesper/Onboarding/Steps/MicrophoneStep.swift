@@ -6,9 +6,8 @@ struct MicrophoneStep: View {
   var body: some View {
     OnboardingStepChrome(
       systemImage: "mic.fill",
-      title: "Microphone access",
-      description:
-        "Freesper records only while your hotkey is held. Audio is processed locally and never leaves your Mac."
+      title: Text("onboarding.microphone.title"),
+      description: Text("onboarding.microphone.description")
     ) {
       VStack(spacing: 14) {
         actionView
@@ -23,7 +22,7 @@ struct MicrophoneStep: View {
     case .granted:
       EmptyView()
     case .notDetermined:
-      Button("Allow Microphone Access") {
+      Button("onboarding.microphone.allow_access") {
         Task { @MainActor in
           readiness.mic = await MicrophonePermission.request()
         }
@@ -32,12 +31,12 @@ struct MicrophoneStep: View {
       .buttonStyle(.borderedProminent)
     case .denied:
       VStack(spacing: 8) {
-        Button("Open System Settings") {
+        Button("onboarding.microphone.open_settings") {
           SystemSettings.open(.microphone)
         }
         .controlSize(.large)
         .buttonStyle(.borderedProminent)
-        Text("Toggle Freesper in the list, then come back.")
+        Text("onboarding.microphone.settings_hint")
           .font(.caption)
           .foregroundStyle(.secondary)
       }
@@ -47,7 +46,7 @@ struct MicrophoneStep: View {
   @ViewBuilder
   private var statusView: some View {
     if readiness.mic == .granted {
-      Label("Microphone access granted", systemImage: "checkmark.circle.fill")
+      Label("onboarding.microphone.granted", systemImage: "checkmark.circle.fill")
         .foregroundStyle(.green)
         .font(.callout)
     }

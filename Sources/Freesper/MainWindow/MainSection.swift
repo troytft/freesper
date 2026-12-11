@@ -7,16 +7,6 @@ enum MainSection: Hashable, CaseIterable, Identifiable {
 
   var id: Self { self }
 
-  var label: String {
-    switch self {
-    case .settings: "Settings"
-    case .about: "About"
-    #if DEBUG
-      case .developer: "Developer"
-    #endif
-    }
-  }
-
   var systemImage: String {
     switch self {
     case .settings: "gearshape"

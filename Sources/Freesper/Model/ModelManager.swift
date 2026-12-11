@@ -180,16 +180,7 @@ final class ModelManager {
   }
 }
 
-enum ModelError: LocalizedError {
+enum ModelError: Error {
   case applicationSupportUnavailable
   case downloadFailed(String)
-
-  var errorDescription: String? {
-    switch self {
-    case .applicationSupportUnavailable:
-      return "Couldn't access the Application Support folder. Check disk permissions."
-    case .downloadFailed(let message):
-      return message
-    }
-  }
 }

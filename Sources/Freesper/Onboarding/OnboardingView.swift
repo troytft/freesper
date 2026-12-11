@@ -54,16 +54,16 @@ struct OnboardingView: View {
   private var navRow: some View {
     HStack {
       if coordinator.currentStep != .welcome {
-        Button("Back") { coordinator.back() }
+        Button("onboarding.navigation.back") { coordinator.back() }
           .keyboardShortcut(.cancelAction)
       }
       Spacer()
       if coordinator.currentStep == .tryIt {
-        Button("Finish") { coordinator.finish() }
+        Button("onboarding.navigation.finish") { coordinator.finish() }
           .keyboardShortcut(.defaultAction)
           .buttonStyle(.borderedProminent)
       } else {
-        Button("Continue") { coordinator.continueFromCurrentStep() }
+        Button("onboarding.navigation.continue") { coordinator.continueFromCurrentStep() }
           .keyboardShortcut(.defaultAction)
           .buttonStyle(.borderedProminent)
           .disabled(!coordinator.currentStep.isSatisfied(readiness))

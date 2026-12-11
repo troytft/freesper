@@ -6,18 +6,18 @@
   struct DeveloperView: View {
     @State private var tool: Tool = .overlay
 
-    enum Tool: String, CaseIterable, Identifiable {
-      case overlay = "Overlay"
-      case diagnostics = "Diagnostics"
+    enum Tool: CaseIterable, Identifiable {
+      case overlay
+      case diagnostics
 
       var id: Self { self }
     }
 
     var body: some View {
       VStack(spacing: 0) {
-        Picker("Tool", selection: $tool) {
+        Picker("developer.tool_picker", selection: $tool) {
           ForEach(Tool.allCases) { tool in
-            Text(tool.rawValue).tag(tool)
+            DeveloperToolLabel(tool: tool).tag(tool)
           }
         }
         .pickerStyle(.segmented)
@@ -43,21 +43,25 @@
   private struct DiagnosticsPlayground: View {
     var body: some View {
       Form {
-        Section("Crash reporting") {
-          LabeledContent("Sentry", value: SentrySDK.isEnabled ? "Enabled" : "Disabled")
+        Section("developer.diagnostics.crash_reporting") {
+          LabeledContent("developer.diagnostics.sentry") {
+            SentrySDK.isEnabled
+              ? Text("developer.diagnostics.sentry_enabled")
+              : Text("developer.diagnostics.sentry_disabled")
+          }
           if !SentrySDK.isEnabled {
-            Text("Set TUIST_SENTRY_DSN in .env and rebuild to enable.")
+            Text("developer.diagnostics.sentry_setup_hint")
               .foregroundStyle(.secondary)
           }
-          Button("Send Test Event") {
+          Button("developer.diagnostics.send_test_event") {
             SentrySDK.capture(message: "Test event from developer tools")
           }
           .disabled(!SentrySDK.isEnabled)
-          Button("Crash", role: .destructive) {
+          Button("developer.diagnostics.crash", role: .destructive) {
             SentrySDK.crash()
           }
           .disabled(!SentrySDK.isEnabled)
-          Text("The crash report is uploaded on the next launch.")
+          Text("developer.diagnostics.crash_hint")
             .foregroundStyle(.secondary)
         }
       }
@@ -65,22 +69,16 @@
     }
   }
 
-  private struct OverlayPlayground: View {
-    @State private var model: OverlayState
+  struct OverlayPlayground: View {
+    @State private var model = OverlayState()
     @State private var animateLevels = true
     @State private var loudness: Loudness = .normal
     @State private var backgroundIsDark = true
 
-    init() {
-      let model = OverlayState()
-      model.hotkeyLabel = "F5"
-      _model = State(initialValue: model)
-    }
-
-    enum Loudness: String, CaseIterable, Identifiable {
-      case quiet = "Quiet"
-      case normal = "Normal"
-      case loud = "Loud"
+    enum Loudness: CaseIterable, Identifiable {
+      case quiet
+      case normal
+      case loud
 
       var id: Self { self }
 
@@ -106,34 +104,38 @@
         preview
 
         Form {
-          Section("Phase") {
-            Picker("Phase", selection: $model.phase) {
-              Text("Idle").tag(OverlayState.Phase.idle)
-              Text("Hint").tag(OverlayState.Phase.hint)
-              Text("Listening").tag(OverlayState.Phase.listening)
-              Text("Transcribing").tag(OverlayState.Phase.transcribing)
-              Text("Preparing").tag(OverlayState.Phase.preparing)
+          Section("developer.overlay.phase") {
+            Picker("developer.overlay.phase", selection: $model.phase) {
+              OverlayPhaseLabel(phase: .idle).tag(OverlayState.Phase.idle)
+              OverlayPhaseLabel(phase: .hint).tag(OverlayState.Phase.hint)
+              OverlayPhaseLabel(phase: .listening).tag(OverlayState.Phase.listening)
+              OverlayPhaseLabel(phase: .transcribing).tag(OverlayState.Phase.transcribing)
+              OverlayPhaseLabel(phase: .preparing).tag(OverlayState.Phase.preparing)
             }
             .pickerStyle(.segmented)
             .labelsHidden()
           }
 
-          Section("Hint") {
-            TextField("Hotkey label", text: $model.hotkeyLabel)
+          Section("developer.overlay.hint") {
+            Picker("developer.overlay.hotkey", selection: $model.hotkeyPreset) {
+              ForEach(HotkeyPreset.allCases, id: \.self) { preset in
+                HotkeyPresetLabel(preset: preset).tag(preset)
+              }
+            }
           }
 
-          Section("Waveform") {
-            Toggle("Animate fake levels", isOn: $animateLevels)
-            Picker("Loudness", selection: $loudness) {
+          Section("developer.overlay.waveform") {
+            Toggle("developer.overlay.animate_levels", isOn: $animateLevels)
+            Picker("developer.overlay.loudness", selection: $loudness) {
               ForEach(Loudness.allCases) { value in
-                Text(value.rawValue).tag(value)
+                LoudnessLabel(loudness: value).tag(value)
               }
             }
             .pickerStyle(.segmented)
           }
 
-          Section("Preview") {
-            Toggle("Dark backdrop", isOn: $backgroundIsDark)
+          Section("developer.overlay.preview") {
+            Toggle("developer.overlay.dark_backdrop", isOn: $backgroundIsDark)
           }
         }
         .formStyle(.grouped)

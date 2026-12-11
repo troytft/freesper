@@ -38,6 +38,15 @@
 
 - **If in doubt — don't write it.**
 
+## UI text
+
+- UI text lives only in views, through `Localizable.xcstrings`.
+  Logic types (enums, models, services, errors) carry no
+  user-facing strings.
+- A value's label is rendered by one `<Type>Label` view next to
+  the type; screens never build it themselves. Inside a sentence,
+  interpolate its `text` into a single catalog key.
+
 ## Folders
 
 - **A folder must represent a clear concept** — a domain, feature,

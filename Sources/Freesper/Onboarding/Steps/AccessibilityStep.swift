@@ -6,9 +6,8 @@ struct AccessibilityStep: View {
   var body: some View {
     OnboardingStepChrome(
       systemImage: "accessibility",
-      title: "Accessibility access",
-      description:
-        "Freesper needs Accessibility to paste the transcript into the app you're using."
+      title: Text("onboarding.accessibility.title"),
+      description: Text("onboarding.accessibility.description")
     ) {
       VStack(spacing: 14) {
         actionView
@@ -21,12 +20,12 @@ struct AccessibilityStep: View {
   private var actionView: some View {
     if readiness.accessibility != .granted {
       VStack(spacing: 8) {
-        Button("Open System Settings") {
+        Button("onboarding.accessibility.open_settings") {
           SystemSettings.open(.accessibility)
         }
         .controlSize(.large)
         .buttonStyle(.borderedProminent)
-        Text("Toggle Freesper in the list, then come back.")
+        Text("onboarding.accessibility.settings_hint")
           .font(.caption)
           .foregroundStyle(.secondary)
       }
@@ -36,11 +35,11 @@ struct AccessibilityStep: View {
   @ViewBuilder
   private var statusView: some View {
     if readiness.accessibility == .granted {
-      Label("Accessibility access granted", systemImage: "checkmark.circle.fill")
+      Label("onboarding.accessibility.granted", systemImage: "checkmark.circle.fill")
         .foregroundStyle(.green)
         .font(.callout)
     } else {
-      Label("Waiting for permission…", systemImage: "hourglass")
+      Label("onboarding.accessibility.waiting", systemImage: "hourglass")
         .foregroundStyle(.secondary)
         .font(.callout)
     }

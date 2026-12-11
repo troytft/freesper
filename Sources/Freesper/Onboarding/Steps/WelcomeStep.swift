@@ -9,9 +9,8 @@ struct WelcomeStep: View {
           .resizable()
           .frame(width: 72, height: 72)
       },
-      title: "Welcome to Freesper",
-      description:
-        "Freesper turns what you say into text. It lives in your menu bar — press a hotkey, speak, your words land in whatever app you're using. Everything runs on your Mac.",
+      title: Text("onboarding.welcome.title"),
+      description: Text("onboarding.welcome.description"),
       content: { EmptyView() }
     )
   }

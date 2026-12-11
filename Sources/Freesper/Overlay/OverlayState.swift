@@ -15,7 +15,7 @@ final class OverlayState {
 
   /// Per-bar waveform intensities in 0…1, oldest → newest.
   var barIntensities: [Float] = []
-  var hotkeyLabel: String = ""
+  var hotkeyPreset: HotkeyPreset = .default
 }
 
 /// Shared sizing constants for the floating pill. The hosting NSView and

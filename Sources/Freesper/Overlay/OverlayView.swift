@@ -77,7 +77,7 @@ struct OverlayView: View {
   private var contentRow: some View {
     switch displayedPhase {
     case .hint:
-      HintRow(label: model.hotkeyLabel)
+      HintRow(preset: model.hotkeyPreset)
     case .listening:
       WaveformView(bars: model.barIntensities)
         .padding(.horizontal, 16)
@@ -93,15 +93,14 @@ struct OverlayView: View {
 }
 
 private struct HintRow: View {
-  let label: String
+  let preset: HotkeyPreset
 
   var body: some View {
     HStack(spacing: 6) {
       Image(systemName: "mic.fill")
         .font(.system(size: 11, weight: .medium))
         .foregroundStyle(.white)
-      (Text("Press ")
-        + Text(label.isEmpty ? "—" : label).fontWeight(.semibold))
+      Text("overlay.hint \(HotkeyPresetLabel(preset: preset).text.fontWeight(.semibold))")
         .foregroundColor(.white)
         .font(.system(size: 12))
         .lineLimit(1)
@@ -117,7 +116,7 @@ private struct PreparingRow: View {
   var body: some View {
     HStack(spacing: 8) {
       Spinner()
-      Text("Preparing model…")
+      Text("overlay.preparing")
         .foregroundColor(.white)
         .font(.system(size: 12))
         .lineLimit(1)

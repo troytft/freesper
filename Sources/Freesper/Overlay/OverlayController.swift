@@ -86,7 +86,7 @@ final class OverlayController {
   private func showPanel() {
     ensurePanel()
     guard let panel else { return }
-    applyHotkeyLabel()
+    applyHotkeyPreset()
     place(panel)
     panel.orderFrontRegardless()
     syncWaveform()
@@ -110,15 +110,15 @@ final class OverlayController {
     startLevelPolling()
   }
 
-  private func applyHotkeyLabel() {
-    model.hotkeyLabel = preferences.hotkeyPreset.label
+  private func applyHotkeyPreset() {
+    model.hotkeyPreset = preferences.hotkeyPreset
   }
 
   private func observeHotkey() {
     observe { [weak self] in
       _ = self?.preferences.hotkeyPreset
     } onChange: { [weak self] in
-      self?.applyHotkeyLabel()
+      self?.applyHotkeyPreset()
     }
   }
 

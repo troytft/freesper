@@ -13,19 +13,6 @@ struct AudioInputDevice: Hashable, Identifiable, Sendable {
     case virtual
     case aggregate
     case unknown
-
-    var displayLabel: String {
-      switch self {
-      case .builtIn: return "Built-in"
-      case .usb: return "USB"
-      case .bluetooth: return "Bluetooth"
-      case .hdmi: return "HDMI"
-      case .airPlay: return "AirPlay"
-      case .virtual: return "Virtual"
-      case .aggregate: return "Aggregate"
-      case .unknown: return "Other"
-      }
-    }
   }
 
   let id: AudioDeviceID

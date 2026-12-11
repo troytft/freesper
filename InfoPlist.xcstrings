@@ -1,0 +1,16 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSMicrophoneUsageDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freesper uses the microphone to capture speech and convert it to text."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
