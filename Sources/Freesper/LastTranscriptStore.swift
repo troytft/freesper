@@ -1,6 +1,5 @@
 import Foundation
 
-@MainActor
 @Observable
 final class LastTranscriptStore {
   private(set) var text: String?

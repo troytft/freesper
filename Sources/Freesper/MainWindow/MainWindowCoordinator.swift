@@ -1,6 +1,5 @@
 import SwiftUI
 
-@MainActor
 @Observable
 final class MainWindowCoordinator {
   var selectedSection: MainSection = .settings

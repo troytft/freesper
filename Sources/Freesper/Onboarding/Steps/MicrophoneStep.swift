@@ -23,7 +23,7 @@ struct MicrophoneStep: View {
       EmptyView()
     case .notDetermined:
       Button("onboarding.microphone.allow_access") {
-        Task { @MainActor in
+        Task {
           readiness.mic = await MicrophonePermission.request()
         }
       }

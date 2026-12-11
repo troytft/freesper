@@ -1,7 +1,6 @@
 import AppKit
 import OSLog
 
-@MainActor
 final class DictationCoordinator {
   private enum Phase {
     case idle
@@ -81,7 +80,7 @@ final class DictationCoordinator {
     phase = .transcribing
     overlay.setTranscribing()
     let samples = recording.samples
-    transcribeTask = Task { @MainActor [weak self] in
+    transcribeTask = Task { [weak self] in
       guard let self else { return }
       await self.transcribeAndDeliver(samples: samples)
       // If readiness was lost mid-flight, the abort path already reset

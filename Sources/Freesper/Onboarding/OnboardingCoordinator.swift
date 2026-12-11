@@ -1,6 +1,5 @@
 import SwiftUI
 
-@MainActor
 @Observable
 final class OnboardingCoordinator {
   var currentStep: OnboardingStep = .welcome
@@ -156,7 +155,7 @@ final class OnboardingCoordinator {
 
   private func schedulePreparingOverlay() {
     guard preparingDebounce == nil else { return }
-    preparingDebounce = Task { @MainActor [weak self] in
+    preparingDebounce = Task { [weak self] in
       try? await Task.sleep(for: Self.preparingOverlayDelay)
       guard let self, !Task.isCancelled, case .preparing = self.readiness.model
       else { return }

@@ -1,6 +1,5 @@
 import AppKit
 
-@MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
   var onReopen: (() -> Void)?
 
