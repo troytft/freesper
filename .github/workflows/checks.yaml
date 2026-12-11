@@ -12,20 +12,27 @@ concurrency:
 jobs:
   checks:
     runs-on: macos-26
+    env:
+      TUIST_CODE_SIGNING_ALLOWED: "NO"
+      TUIST_CODE_SIGNING_REQUIRED: "NO"
+      TUIST_CODE_SIGN_IDENTITY: ""
     steps:
       - uses: actions/checkout@v6
+
       - uses: jdx/mise-action@v4
+
       - uses: maxim-lobanov/setup-xcode@v1
         with:
           xcode-version: "26.4.1"
 
+      - uses: actions/cache@v6
+        with:
+          path: Tuist/.build
+          key: spm-${{ runner.os }}-${{ hashFiles('Tuist/Package.resolved') }}
+
       - run: make lint
 
       - run: make build-debug
-        env:
-          TUIST_CODE_SIGNING_ALLOWED: "NO"
-          TUIST_CODE_SIGNING_REQUIRED: "NO"
-          TUIST_CODE_SIGN_IDENTITY: ""
 
       - run: make dead-code
 
