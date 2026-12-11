@@ -1,4 +1,5 @@
 enum MainSection: Hashable, CaseIterable, Identifiable {
+  case history
   case settings
   case about
   #if DEBUG
@@ -9,6 +10,7 @@ enum MainSection: Hashable, CaseIterable, Identifiable {
 
   var systemImage: String {
     switch self {
+    case .history: "clock"
     case .settings: "gearshape"
     case .about: "info.circle"
     #if DEBUG

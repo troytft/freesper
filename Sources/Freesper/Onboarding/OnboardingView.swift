@@ -5,7 +5,7 @@ struct OnboardingView: View {
   let readiness: AppReadiness
   let preferences: Preferences
   let modelManager: ModelManager
-  let lastTranscriptStore: LastTranscriptStore
+  let history: DictationHistoryStore
   let activationPolicy: ActivationPolicyController
 
   private static let contentSize = CGSize(width: 580, height: 520)
@@ -47,7 +47,7 @@ struct OnboardingView: View {
     case .hotkey:
       HotkeyStep(preferences: preferences)
     case .tryIt:
-      TryItStep(preferences: preferences, lastTranscriptStore: lastTranscriptStore)
+      TryItStep(preferences: preferences, history: history)
     }
   }
 

@@ -2,7 +2,7 @@ import SwiftUI
 
 @Observable
 final class MainWindowCoordinator {
-  var selectedSection: MainSection = .settings
+  var selectedSection: MainSection = .history
 
   @ObservationIgnored
   private let activationPolicy: ActivationPolicyController

@@ -3,6 +3,7 @@ import SwiftUI
 struct MainWindowView: View {
   let coordinator: MainWindowCoordinator
   let preferences: Preferences
+  let history: DictationHistoryStore
   let deviceCatalog: AudioDeviceCatalog
   let activationPolicy: ActivationPolicyController
 
@@ -37,6 +38,8 @@ struct MainWindowView: View {
   @ViewBuilder
   private var detail: some View {
     switch coordinator.selectedSection {
+    case .history:
+      HistoryView(history: history)
     case .settings:
       SettingsView(preferences: preferences, deviceCatalog: deviceCatalog)
     case .about:

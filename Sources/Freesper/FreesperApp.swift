@@ -18,6 +18,7 @@ struct FreesperApp: App {
       MainWindowView(
         coordinator: graph.mainWindowCoordinator,
         preferences: graph.preferences,
+        history: graph.history,
         deviceCatalog: graph.deviceCatalog,
         activationPolicy: graph.activationPolicy
       )
@@ -37,7 +38,7 @@ struct FreesperApp: App {
         readiness: graph.readiness,
         preferences: graph.preferences,
         modelManager: graph.modelManager,
-        lastTranscriptStore: graph.lastTranscriptStore,
+        history: graph.history,
         activationPolicy: graph.activationPolicy
       )
     }
@@ -50,11 +51,12 @@ private struct MenuBarMenu: View {
 
   var body: some View {
     if graph.preferences.hasCompletedOnboarding {
-      let lastTranscript = graph.lastTranscriptStore.text
+      let lastTranscript = graph.history.entries.first?.text
       Button("menu_bar.copy_last_transcript") {
         if let lastTranscript { PasteService.copyOnly(lastTranscript) }
       }
       .disabled(lastTranscript == nil)
+      Button("menu_bar.history") { graph.mainWindowCoordinator.open(.history) }
       Divider()
       Button("menu_bar.settings") { graph.mainWindowCoordinator.open(.settings) }
     } else {
@@ -88,7 +90,7 @@ private struct MenuBarLabel: View {
           if graph.onboardingCoordinator.needsOnboarding {
             graph.onboardingCoordinator.openFromMenu()
           } else {
-            graph.mainWindowCoordinator.open(.settings)
+            graph.mainWindowCoordinator.open(.history)
           }
         }
         graph.runOnce()
