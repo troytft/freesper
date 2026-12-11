@@ -5,7 +5,6 @@ import OSLog
 /// terminal apps don't expose their text fields via `AXUIElement`. The 300 ms
 /// restore delay lets the foreground app finish reading the pasteboard before
 /// the original contents come back.
-@MainActor
 enum PasteService {
   private static let restoreDelay: Duration = .milliseconds(300)
   private static let keyV: CGKeyCode = 0x09

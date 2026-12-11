@@ -82,6 +82,8 @@ let project = Project(
                     "DEVELOPMENT_TEAM": .string(developmentTeam),
                     "PROVISIONING_PROFILE_SPECIFIER": "",
                     "OTHER_LDFLAGS": ["$(inherited)", "-lc++"],
+                    "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
+                    "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
                 ],
                 configurations: [
                     .debug(

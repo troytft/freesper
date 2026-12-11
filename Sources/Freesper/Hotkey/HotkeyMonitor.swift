@@ -10,7 +10,6 @@ import OSLog
 /// `onDown`/`onUp` closures are dispatched onto the main actor via `Task` so
 /// their work doesn't run inside the tap callback (a slow callback trips the
 /// tap, now that it's a `.defaultTap`).
-@MainActor
 final class HotkeyMonitor {
   private let log: Logger
 
@@ -166,14 +165,14 @@ final class HotkeyMonitor {
   }
 
   private func emitDown() {
-    Task { @MainActor [weak self] in self?.onDown?() }
+    Task { [weak self] in self?.onDown?() }
   }
 
   private func emitUp() {
-    Task { @MainActor [weak self] in self?.onUp?() }
+    Task { [weak self] in self?.onUp?() }
   }
 
   private func emitCancel() {
-    Task { @MainActor [weak self] in self?.onCancel?() }
+    Task { [weak self] in self?.onCancel?() }
   }
 }

@@ -27,7 +27,6 @@ struct AudioInputDevice: Hashable, Identifiable, Sendable {
 /// `init` stays alive until the process exits. There's deliberately no
 /// `deinit` cleanup: the catalog never goes out of scope, so removing the
 /// listener would just be ceremony.
-@MainActor
 @Observable
 final class AudioDeviceCatalog {
   @ObservationIgnored
@@ -64,7 +63,7 @@ final class AudioDeviceCatalog {
     deinit { cancel() }
   }
 
-  private final class ObserverStorage: @unchecked Sendable {
+  private nonisolated final class ObserverStorage: @unchecked Sendable {
     private let lock = NSLock()
     private var observers: [UUID: @MainActor @Sendable () -> Void] = [:]
 

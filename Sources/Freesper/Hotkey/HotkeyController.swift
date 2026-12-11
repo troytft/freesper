@@ -1,7 +1,6 @@
 import AppKit
 import OSLog
 
-@MainActor
 final class HotkeyController {
   private let log: Logger
   private let preferences: Preferences
@@ -155,7 +154,7 @@ final class HotkeyController {
   }
 
   private func awaitSecondPress() {
-    let timeout = Task { @MainActor [weak self] in
+    let timeout = Task { [weak self] in
       try? await Task.sleep(for: Self.secondPressWindow)
       guard !Task.isCancelled else { return }
       self?.handleSecondPressTimeout()

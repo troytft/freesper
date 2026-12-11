@@ -12,7 +12,6 @@ import SwiftUI
 ///   3. `setListening()`    — keyDown: panel expands, level polling starts.
 ///   4. `setTranscribing()` — keyUp: levels stop, a progress spinner shows.
 ///   5. `setIdle()`         — transcript delivered: panel shrinks back to the pill.
-@MainActor
 final class OverlayController {
   private let log: Logger
   private let audio: AudioCaptureService
@@ -178,7 +177,7 @@ final class OverlayController {
 
   private func startLevelPolling() {
     pollTask?.cancel()
-    pollTask = Task { @MainActor [weak self] in
+    pollTask = Task { [weak self] in
       while !Task.isCancelled {
         guard let self else { return }
         self.refreshWaveform()

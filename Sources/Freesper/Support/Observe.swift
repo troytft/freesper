@@ -7,7 +7,6 @@ import Observation
 ///
 /// `access` should *touch* every observed property (a discarded read is fine);
 /// any change to those properties triggers `onChange`.
-@MainActor
 func observe(
   _ access: @escaping @MainActor () -> Void,
   onChange: @escaping @MainActor () -> Void

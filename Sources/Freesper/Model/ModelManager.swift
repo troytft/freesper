@@ -4,7 +4,6 @@ import OSLog
 
 /// Backed by FluidAudio's downloader: it owns URL/checksum/file-layout details
 /// for Parakeet, so this class doesn't need a manual SHA-256 + URL pair.
-@MainActor
 final class ModelManager {
   private let log: Logger
   private let readiness: AppReadiness
@@ -160,7 +159,7 @@ final class ModelManager {
   /// first `transcribe` reload lazily.
   private func prepareThenReady() {
     readiness.model = .preparing
-    prepareTask = Task { @MainActor [weak self] in
+    prepareTask = Task { [weak self] in
       await self?.prewarm()
       guard let self, !Task.isCancelled else { return }
       self.readiness.model = .ready

@@ -2,7 +2,6 @@ import AppKit
 import OSLog
 import SwiftUI
 
-@MainActor
 @Observable
 final class AppReadiness {
   @ObservationIgnored

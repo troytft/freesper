@@ -2,7 +2,6 @@ import AudioToolbox
 import CoreAudio
 import OSLog
 
-@MainActor
 final class AudioInputUnit {
   struct Format: Equatable, Sendable {
     let sampleRate: Double
@@ -301,7 +300,7 @@ private let captureCallback: AURenderCallback = {
   return noErr
 }
 
-private final class CaptureRelay: @unchecked Sendable {
+private nonisolated final class CaptureRelay: @unchecked Sendable {
   struct Losses {
     var droppedFrames = 0
     var failedRenders = 0

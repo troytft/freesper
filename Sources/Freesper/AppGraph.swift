@@ -4,7 +4,6 @@ import OSLog
 /// Composition root. Builds the dependency graph in `init()`; runtime side
 /// effects (notification observers, bootstrap task) happen in `runOnce()`,
 /// invoked from the SwiftUI view tree once the environment is available.
-@MainActor
 final class AppGraph {
   let log = Logger(subsystem: Bundle.main.bundleIdentifier!, category: "app")
   let readiness: AppReadiness

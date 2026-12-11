@@ -8,7 +8,7 @@ import OSLog
 /// `@unchecked Sendable` because captured audio arrives on the input unit's
 /// delivery queue, not on any actor. Capture lifecycle is isolated to the
 /// main actor; state shared with the delivery queue is guarded by `stateLock`.
-final class AudioCaptureService: @unchecked Sendable {
+nonisolated final class AudioCaptureService: @unchecked Sendable {
   struct Recording {
     let samples: [Float]
     let rmsLevels: [Float]

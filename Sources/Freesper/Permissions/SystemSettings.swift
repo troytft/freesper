@@ -5,7 +5,6 @@ enum SystemSettingsPane: String {
   case accessibility = "Privacy_Accessibility"
 }
 
-@MainActor
 enum SystemSettings {
   static func open(_ pane: SystemSettingsPane) {
     guard

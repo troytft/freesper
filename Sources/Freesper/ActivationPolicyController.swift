@@ -1,6 +1,5 @@
 import AppKit
 
-@MainActor
 final class ActivationPolicyController {
   enum Reason: Hashable {
     case userPreference

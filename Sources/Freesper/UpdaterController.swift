@@ -1,7 +1,6 @@
 import AppKit
 import Sparkle
 
-@MainActor
 final class UpdaterController: NSObject {
   private let activationPolicy: ActivationPolicyController
   private var controller: SPUStandardUpdaterController!
