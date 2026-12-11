@@ -11,8 +11,6 @@ enum HotkeyPreset: String, CaseIterable, Codable, Sendable {
   case rightCommand
   case rightShift
 
-  static let `default`: HotkeyPreset = .fn
-
   var hotkey: Hotkey {
     switch self {
     case .rightOption:

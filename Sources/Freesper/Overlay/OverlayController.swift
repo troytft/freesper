@@ -17,7 +17,7 @@ final class OverlayController {
   private let log: Logger
   private let audio: AudioCaptureService
   private let preferences: Preferences
-  private let model = OverlayState()
+  private let model: OverlayState
   private var panel: OverlayPanel?
   private var pollTask: Task<Void, Never>?
   private var normalizer = WaveformNormalizer()
@@ -36,6 +36,7 @@ final class OverlayController {
     self.audio = audio
     self.preferences = preferences
     self.log = log
+    self.model = OverlayState(hotkeyPreset: preferences.hotkeyPreset)
     observeHotkey()
     observeShowOverlay()
   }

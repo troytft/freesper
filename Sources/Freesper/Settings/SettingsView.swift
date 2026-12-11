@@ -18,13 +18,20 @@ struct SettingsView: View {
         )
       }
 
-      Section("settings.push_to_talk.title") {
-        Picker("settings.push_to_talk.hotkey", selection: $preferences.hotkeyPreset) {
+      Section("settings.hotkey.title") {
+        Picker("settings.hotkey.key", selection: $preferences.hotkeyPreset) {
           ForEach(HotkeyPreset.allCases, id: \.self) { preset in
             HotkeyPresetLabel(preset: preset).tag(preset)
           }
         }
         .pickerStyle(.menu)
+
+        Picker("settings.hotkey.mode", selection: $preferences.hotkeyMode) {
+          ForEach(HotkeyMode.allCases, id: \.self) { mode in
+            HotkeyModeLabel(mode: mode).tag(mode)
+          }
+        }
+        .pickerStyle(.radioGroup)
       }
     }
     .formStyle(.grouped)

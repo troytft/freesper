@@ -9,6 +9,26 @@ final class HotkeyController {
   private let readiness: AppReadiness
   private let monitor: HotkeyMonitor
 
+  private enum State: Equatable {
+    case idle
+    case pressed(since: ContinuousClock.Instant)
+    case awaitingSecondPress(timeout: Task<Void, Never>)
+    case secondPress(since: ContinuousClock.Instant)
+    case latched
+    case stopPress
+  }
+
+  private static let shortPressLimit: Duration = .milliseconds(250)
+  private static let secondPressWindow: Duration = .milliseconds(400)
+
+  private var state: State = .idle {
+    willSet {
+      if case .awaitingSecondPress(let timeout) = state {
+        timeout.cancel()
+      }
+    }
+  }
+
   init(
     preferences: Preferences,
     dictation: DictationCoordinator,
@@ -55,14 +75,106 @@ final class HotkeyController {
   // MARK: - Triggers
 
   private func handleDown() {
-    dictation.start()
+    dropStateIfRecordingEnded()
+    switch state {
+    case .idle:
+      let pressedAt = ContinuousClock.now
+      dictation.start()
+      if dictation.isRecording {
+        state = .pressed(since: pressedAt)
+      }
+    case .awaitingSecondPress:
+      state = .secondPress(since: .now)
+    case .latched:
+      state = .stopPress
+    case .pressed, .secondPress, .stopPress:
+      break
+    }
   }
 
   private func handleUp() {
-    dictation.stop()
+    dropStateIfRecordingEnded()
+    switch state {
+    case .pressed(let since):
+      switch preferences.hotkeyMode {
+      case .hold:
+        finish()
+      case .toggle:
+        latch()
+      case .holdOrDoublePress:
+        if isShortPress(since: since) {
+          awaitSecondPress()
+        } else {
+          finish()
+        }
+      }
+    case .secondPress(let since):
+      if isShortPress(since: since) {
+        latch()
+      } else {
+        finish()
+      }
+    case .stopPress:
+      finish()
+    case .idle, .awaitingSecondPress, .latched:
+      break
+    }
   }
 
   private func handleCancel() {
+    dropStateIfRecordingEnded()
+    switch state {
+    case .pressed, .secondPress:
+      state = .idle
+      dictation.cancel()
+    case .stopPress:
+      log.info("[hotkey] chord during latched recording, ignoring")
+      state = .latched
+    case .idle, .awaitingSecondPress, .latched:
+      break
+    }
+  }
+
+  private func handleSecondPressTimeout() {
+    guard case .awaitingSecondPress = state else { return }
+    log.info("[hotkey] no second press, cancelling")
+    state = .idle
+    dictation.cancel()
+  }
+
+  // MARK: - State
+
+  private func dropStateIfRecordingEnded() {
+    guard state != .idle, !dictation.isRecording else { return }
+    log.info("[hotkey] recording ended elsewhere, resetting state")
+    state = .idle
+  }
+
+  private func isShortPress(since: ContinuousClock.Instant) -> Bool {
+    since.duration(to: .now) < Self.shortPressLimit
+  }
+
+  private func awaitSecondPress() {
+    let timeout = Task { @MainActor [weak self] in
+      try? await Task.sleep(for: Self.secondPressWindow)
+      guard !Task.isCancelled else { return }
+      self?.handleSecondPressTimeout()
+    }
+    state = .awaitingSecondPress(timeout: timeout)
+  }
+
+  private func latch() {
+    log.info("[hotkey] recording latched")
+    state = .latched
+  }
+
+  private func finish() {
+    state = .idle
+    dictation.stop()
+  }
+
+  private func reset() {
+    state = .idle
     dictation.cancel()
   }
 
@@ -71,8 +183,10 @@ final class HotkeyController {
   private func observePreferences() {
     observe { [weak self] in
       _ = self?.preferences.hotkeyPreset
+      _ = self?.preferences.hotkeyMode
     } onChange: { [weak self] in
       self?.applyPreset()
+      self?.reset()
     }
   }
 
@@ -90,7 +204,7 @@ final class HotkeyController {
   private func applyPreset() {
     monitor.update(hotkey: preferences.hotkeyPreset.hotkey)
     log.info(
-      "[hotkey] rebind preset=\(self.preferences.hotkeyPreset.rawValue, privacy: .public)"
+      "[hotkey] rebind preset=\(self.preferences.hotkeyPreset.rawValue, privacy: .public) mode=\(self.preferences.hotkeyMode.rawValue, privacy: .public)"
     )
   }
 }

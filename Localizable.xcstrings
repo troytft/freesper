@@ -411,6 +411,66 @@
         }
       }
     },
+    "hotkey.mode.hold.details" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recording runs only while you hold the key."
+          }
+        }
+      }
+    },
+    "hotkey.mode.hold.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold to talk"
+          }
+        }
+      }
+    },
+    "hotkey.mode.hold_or_double_press.details" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold the key while you speak. Double-press it to keep recording hands-free, then press once to stop."
+          }
+        }
+      }
+    },
+    "hotkey.mode.hold_or_double_press.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold or double-press"
+          }
+        }
+      }
+    },
+    "hotkey.mode.toggle.details" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press the key once to start recording, press it again to stop."
+          }
+        }
+      }
+    },
+    "hotkey.mode.toggle.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press to toggle"
+          }
+        }
+      }
+    },
     "hotkey.preset.fn" : {
       "localizations" : {
         "en" : {
@@ -696,7 +756,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Freesper records only while your hotkey is held. Audio is processed locally and never leaves your Mac."
+            "value" : "Freesper records only when you use your hotkey. Audio is processed locally and never leaves your Mac."
           }
         }
       }
@@ -951,6 +1011,36 @@
         }
       }
     },
+    "settings.hotkey.key" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Key"
+          }
+        }
+      }
+    },
+    "settings.hotkey.mode" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode"
+          }
+        }
+      }
+    },
+    "settings.hotkey.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hotkey"
+          }
+        }
+      }
+    },
     "settings.microphone.device %@ %@" : {
       "localizations" : {
         "en" : {
@@ -997,26 +1087,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Previously selected — not connected"
-          }
-        }
-      }
-    },
-    "settings.push_to_talk.hotkey" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hotkey"
-          }
-        }
-      }
-    },
-    "settings.push_to_talk.title" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Push-to-talk"
           }
         }
       }

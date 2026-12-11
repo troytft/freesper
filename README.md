@@ -49,7 +49,6 @@ On first launch the app will ask for Microphone and Accessibility permissions.
 
 ## What's next
 
-- A toggle mode — press once to start dictating and release, press again to stop, instead of holding the key down.
 - A visible "warming up the model" state on first run after idle.
 
 There's a longer list of things I'm unsure about — sounds, history, dictionary, hands-free mode, statistics. If you have an opinion, open a discussion.
