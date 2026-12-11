@@ -16,7 +16,7 @@ final class AppGraph {
   let transcription: TranscriptionService
   // periphery:ignore - owned by the composition root, used transitively via `dictation`/`onboardingCoordinator`
   let overlay: OverlayController
-  let lastTranscriptStore: LastTranscriptStore
+  let history: DictationHistoryStore
   // periphery:ignore - owned by the composition root, used transitively via `hotkey`
   let dictation: DictationCoordinator
   let hotkey: HotkeyController
@@ -50,13 +50,13 @@ final class AppGraph {
       log: log
     )
     let overlay = OverlayController(audio: audio, preferences: preferences, log: log)
-    let lastTranscriptStore = LastTranscriptStore()
+    let history = DictationHistoryStore(log: log)
     let dictation = DictationCoordinator(
       readiness: readiness,
       audio: audio,
       overlay: overlay,
       transcription: transcription,
-      lastTranscriptStore: lastTranscriptStore,
+      history: history,
       log: log
     )
     let hotkey = HotkeyController(
@@ -82,7 +82,7 @@ final class AppGraph {
     self.audio = audio
     self.transcription = transcription
     self.overlay = overlay
-    self.lastTranscriptStore = lastTranscriptStore
+    self.history = history
     self.dictation = dictation
     self.hotkey = hotkey
     self.onboardingCoordinator = onboardingCoordinator

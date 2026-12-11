@@ -13,7 +13,7 @@ final class DictationCoordinator {
   private let audio: AudioCaptureService
   private let overlay: OverlayController
   private let transcription: TranscriptionService
-  private let lastTranscriptStore: LastTranscriptStore
+  private let history: DictationHistoryStore
   private var phase: Phase = .idle
   private var transcribeTask: Task<Void, Never>?
 
@@ -24,14 +24,14 @@ final class DictationCoordinator {
     audio: AudioCaptureService,
     overlay: OverlayController,
     transcription: TranscriptionService,
-    lastTranscriptStore: LastTranscriptStore,
+    history: DictationHistoryStore,
     log: Logger
   ) {
     self.readiness = readiness
     self.audio = audio
     self.overlay = overlay
     self.transcription = transcription
-    self.lastTranscriptStore = lastTranscriptStore
+    self.history = history
     self.log = log
     observeReadiness()
   }
@@ -115,7 +115,7 @@ final class DictationCoordinator {
         return
       }
       log.info("[transcribe] text=\(trimmed, privacy: .public)")
-      lastTranscriptStore.record(trimmed)
+      history.record(trimmed)
       await PasteService.paste(trimmed + " ", log: log)
     } catch {
       log.error("[transcribe] failed: \(error.localizedDescription, privacy: .public)")

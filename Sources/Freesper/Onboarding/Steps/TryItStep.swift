@@ -2,12 +2,11 @@ import SwiftUI
 
 struct TryItStep: View {
   let preferences: Preferences
-  let lastTranscriptStore: LastTranscriptStore
+  let history: DictationHistoryStore
 
   // TextEditor needs a binding; nothing reads this value — the field
   // exists only to receive the simulated paste from PasteService.
   @State private var sandboxText: String = ""
-  @State private var baselineVersion: Int = 0
   @State private var didDictate: Bool = false
   @FocusState private var isFocused: Bool
 
@@ -38,11 +37,10 @@ struct TryItStep: View {
       }
     }
     .onAppear {
-      baselineVersion = lastTranscriptStore.version
       isFocused = true
     }
-    .onChange(of: lastTranscriptStore.version) { _, newVersion in
-      if newVersion > baselineVersion {
+    .onChange(of: history.entries.first?.id) { _, newestID in
+      if newestID != nil {
         didDictate = true
       }
     }
