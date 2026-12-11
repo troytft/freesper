@@ -128,15 +128,15 @@ logs:
 
 .PHONY: fmt
 fmt:
-	swift-format format -i -r Sources
+	xcrun swift-format format -i -r Sources
 
 .PHONY: lint
 lint:
-	swift-format lint --strict -r Sources
+	xcrun swift-format lint --strict -r Sources
 
 .PHONY: dead-code
-dead-code: generate-xcodeproj
-	periphery scan --strict
+dead-code: build-debug
+	periphery scan --strict --index-store-path $(DERIVED_DATA)/Index.noindex/DataStore
 
 .PHONY: wipe-models
 wipe-models:
