@@ -22,6 +22,13 @@ final class Preferences {
     }
   }
 
+  var hotkeyMode: HotkeyMode {
+    didSet {
+      guard oldValue != hotkeyMode else { return }
+      defaults.set(hotkeyMode.rawValue, forKey: Keys.hotkeyMode)
+    }
+  }
+
   var showDockIcon: Bool {
     didSet {
       guard oldValue != showDockIcon else { return }
@@ -48,7 +55,10 @@ final class Preferences {
     self.microphoneUID = defaults.string(forKey: Keys.microphoneUID)
     self.hotkeyPreset =
       defaults.string(forKey: Keys.hotkeyPreset)
-      .flatMap(HotkeyPreset.init(rawValue:)) ?? .default
+      .flatMap(HotkeyPreset.init(rawValue:)) ?? .fn
+    self.hotkeyMode =
+      defaults.string(forKey: Keys.hotkeyMode)
+      .flatMap(HotkeyMode.init(rawValue:)) ?? .holdOrDoublePress
     self.showDockIcon =
       (defaults.object(forKey: Keys.showDockIcon) as? Bool) ?? true
     self.showOverlay =
@@ -60,6 +70,7 @@ final class Preferences {
   private enum Keys {
     static let microphoneUID = "preferences.microphoneUID"
     static let hotkeyPreset = "preferences.hotkeyPreset"
+    static let hotkeyMode = "preferences.hotkeyMode"
     static let showDockIcon = "preferences.showDockIcon"
     static let showOverlay = "preferences.showOverlay"
     static let hasCompletedOnboarding = "preferences.hasCompletedOnboarding"

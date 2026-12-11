@@ -70,7 +70,7 @@
   }
 
   struct OverlayPlayground: View {
-    @State private var model = OverlayState()
+    @State private var model = OverlayState(hotkeyPreset: .fn)
     @State private var animateLevels = true
     @State private var loudness: Loudness = .normal
     @State private var backgroundIsDark = true

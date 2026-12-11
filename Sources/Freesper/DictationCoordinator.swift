@@ -18,6 +18,8 @@ final class DictationCoordinator {
   private var phase: Phase = .idle
   private var transcribeTask: Task<Void, Never>?
 
+  var isRecording: Bool { phase == .recording }
+
   init(
     readiness: AppReadiness,
     audio: AudioCaptureService,
